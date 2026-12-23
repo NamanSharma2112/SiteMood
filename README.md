@@ -32,6 +32,8 @@ Change them at `chrome://extensions/shortcuts`.
 
 - Chrome blocks extensions on its own pages (`chrome://`) and the Chrome Web Store.
 - Hold still can't stop animated GIFs, or motion drawn by a site's own scripts.
+- Dark and light moods flip the whole page, so a dark header on a light site turns light in Midnight.
+- Block world makes small images that contain text, such as badges, unreadable.
 - Embedded frames and web components pick up colour changes, but not fonts or layout changes.
 
 ## Privacy

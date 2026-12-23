@@ -38,7 +38,7 @@ const MOOD_CATEGORIES = [
     moods: [
       { id: 'blocks', name: 'Block world', about: 'Chunky pixels, grass underfoot', color: '#5d9b3a', bg: '#79553a', fg: '#ffffff', font: 'VT323', effects: ['filters'] },
       { id: 'pencil', name: 'Pencil sketch', about: 'Hand-drawn on notebook paper', color: '#55585e', bg: '#fafaf5', fg: '#3b3d42', font: 'Patrick Hand', tone: 'light', effects: ['filters'] },
-      { id: 'comic', name: 'Comic book', about: 'Ink outlines and halftone dots', color: '#e5322d', bg: '#ffd91a', fg: '#111111', font: 'Bangers' },
+      { id: 'comic', name: 'Comic book', about: 'Ink outlines and halftone dots', color: '#e5322d', bg: '#ffd91a', fg: '#111111', font: 'Bangers', tone: 'light' },
       { id: 'terminal', name: 'Old terminal', about: 'Green phosphor and scanlines', color: '#2fd15b', bg: '#04140a', fg: '#4bf07c', font: 'VT323', tone: 'dark' },
       { id: 'vapor', name: 'Vaporwave', about: 'Neon sunset, 1980-something', color: '#e056c1', bg: '#3b1a63', fg: '#ff9be8', tone: 'dark' },
       { id: 'newspaper', name: 'Newspaper', about: 'Ink, newsprint and serifs', color: '#a39678', bg: '#ece5d3', fg: '#26221a', tone: 'light' },

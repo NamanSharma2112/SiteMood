@@ -32,7 +32,7 @@ html[data-sm-flip] {
   /* Flip media back so photos don't look like negatives. :where() keeps the
      specificity low enough for the full-screen and per-mood rules to win. */
   & :is(img, video, iframe, embed, object, :where([style*="background-image"]:empty)) {
-    filter: invert(1) hue-rotate(180deg) !important;
+    filter: var(--sm-media,) invert(1) hue-rotate(180deg) !important;
   }
 }
 html[data-sm-flip="light"] { background-color: #fff !important; }
@@ -96,6 +96,7 @@ html[data-site-mood="plain"] {
   }
   & :is(img, video, canvas, iframe) { max-width: 100% !important; height: auto; }
   & svg:not([width]) { width: 1.5em; height: 1.5em; }
+  & nav a { margin-inline-end: 0.75em; }
   & [style] {
     position: static !important;
     float: none !important;
@@ -105,7 +106,7 @@ html[data-site-mood="plain"] {
 
 html[data-site-mood="reader"] {
   --sm-font: Charter, "Bitstream Charter", Georgia, serif;
-  --sm-fx: sepia(0.18);
+  --sm-fx: brightness(0.94) sepia(0.3);
 
   & :is(nav, aside, footer, iframe,
     [role="navigation"], [role="banner"], [role="complementary"], [role="contentinfo"],
@@ -132,11 +133,14 @@ html[data-site-mood="ruler"] > #site-mood-layer {
 
 html[data-site-mood="midnight"] { --sm-fx: contrast(0.88) brightness(0.95); }
 
-html[data-site-mood="soft"] { --sm-fx: sepia(0.4) saturate(0.75) contrast(0.92) brightness(0.85); }
+html[data-site-mood="soft"] { --sm-fx: contrast(0.9) brightness(0.8) sepia(0.5); }
 
 html[data-site-mood="contrast"] {
   --sm-fx: grayscale(1) brightness(1.35) contrast(1.5);
+  --sm-media: brightness(0.6); /* keeps photos from washing out */
 
+  & :is(img, video) { filter: var(--sm-media); }
+  & ::placeholder { color: inherit !important; opacity: 0.8 !important; }
   & a { text-decoration: underline !important; text-underline-offset: 0.15em; }
 }
 
@@ -156,8 +160,8 @@ html[data-site-mood="dyslexia"] {
   --sm-font: "SM Dyslexic", "Comic Sans MS", Verdana, sans-serif;
 
   & :is(p, li, dd, dt, blockquote, td, figcaption, h1, h2, h3, h4) {
-    letter-spacing: 0.04em !important;
-    word-spacing: 0.14em !important;
+    letter-spacing: 0.01em !important;
+    word-spacing: 0.06em !important;
   }
   & :is(p, li, dd, blockquote) {
     line-height: 1.8 !important;
@@ -178,7 +182,7 @@ html[data-site-mood="blocks"] {
   --sm-fx: saturate(1.2);
 
   & *, & *::before, & *::after { border-radius: 0 !important; }
-  & body { -webkit-font-smoothing: none; }
+  & body::after { content: ""; display: block; height: 40px; } /* room for the grass */
   & :is(p, li, dd, td, a, button, input, label) { font-size: max(1.15em, 17px); }
   & :is(h1, h2, h3) { text-shadow: 2px 2px 0 rgb(0 0 0 / 0.25) !important; }
   & :is(img, video) { image-rendering: pixelated; }
@@ -238,6 +242,7 @@ html[data-site-mood="pencil"][data-sm-flip] > #site-mood-layer { mix-blend-mode:
 
 html[data-site-mood="comic"] {
   --sm-fx: saturate(1.5) contrast(1.1);
+  --sm-ink: #111;
 
   & :is(h1, h2, h3) {
     font-family: "SM Comic", Impact, sans-serif !important;
@@ -246,12 +251,12 @@ html[data-site-mood="comic"] {
     text-transform: uppercase !important;
   }
   & :is(button, [role="button"], input[type="submit"]) {
-    border: 2.5px solid #111 !important;
+    border: 2.5px solid var(--sm-ink) !important;
     border-radius: 4px !important;
-    box-shadow: 3px 3px 0 #111 !important;
+    box-shadow: 3px 3px 0 var(--sm-ink) !important;
     font-weight: 700 !important;
 
-    &:active { translate: 2px 2px; box-shadow: 1px 1px 0 #111 !important; }
+    &:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--sm-ink) !important; }
   }
   & :is(img, video) { outline: 3px solid #111 !important; outline-offset: -3px; }
 
@@ -274,23 +279,25 @@ html[data-site-mood="terminal"] {
   }
 }
 
+html[data-site-mood="comic"][data-sm-flip] { --sm-ink: #eee; }
+
 /* The blend lifts blacks to purple and leaves bright text alone. A flipped
    page is still light when the blend happens, so there it's the mirror image. */
 html[data-site-mood="vapor"] {
-  --sm-fx: saturate(1.4);
+  --sm-fx: saturate(1.4) brightness(1.15);
 
   & :is(h1, h2, h3) { text-shadow: 2px 0 0 rgb(255 80 200 / 0.55), -2px 0 0 rgb(60 220 255 / 0.55) !important; }
 
   & > #site-mood-layer {
     mix-blend-mode: lighten;
-    background: linear-gradient(#22104f, #54206f 60%, #8a2f6d) !important;
+    background: linear-gradient(#1d0d47, #43185f 60%, #6a2158) !important;
   }
 }
 html[data-site-mood="vapor"][data-sm-flip] > #site-mood-layer { mix-blend-mode: darken; }
 
 html[data-site-mood="newspaper"] {
   --sm-font: "Times New Roman", Times, serif;
-  --sm-fx: grayscale(1) contrast(1.05) sepia(0.28) brightness(0.96);
+  --sm-fx: grayscale(1) contrast(1.05) brightness(0.9) sepia(0.3);
 
   & *, & *::before, & *::after { border-radius: 0 !important; box-shadow: none !important; }
   & :is(h1, h2) { font-weight: 900 !important; letter-spacing: -0.01em !important; }
