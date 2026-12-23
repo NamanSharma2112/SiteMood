@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Site Mood Ring</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="ring" aria-hidden="true"></span>
+    <div class="now">
+      <h1 id="current" aria-live="polite">No mood</h1>
+      <p id="site"></p>
+    </div>
+    <button type="button" id="clear" hidden>Clear mood</button>
+  </header>
+
+  <p id="blocked" hidden>Chrome doesn’t let extensions change this page. Open a regular website and try again.</p>
+
+  <form id="picker" hidden>
+    <fieldset class="scope">
+      <legend>Apply to</legend>
+      <label><input type="radio" name="scope" value="site" checked><span>This site</span></label>
+      <label><input type="radio" name="scope" value="everywhere"><span>Every site</span></label>
+    </fieldset>
+    <div id="categories"></div>
+    <p class="tip">Page hard to use? <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>M</kbd> pauses its mood.</p>
+  </form>
+
+  <script src="../moods.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
